@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6F3AE">
+<title>Kim Takipten Çıktı?</title>
+<style>
+:root{
+ --cream:#F6F3AE; --butter:#E9DB9E; --sand:#DDC28F; --peach:#D1A881;
+ --clay:#C48766; --rose:#B87666; --deep:#AB5D5A; --ink:#563B31;
+ --paper:#FFFEF8; --muted:#8D7164; --line:#EADCCB;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#FBF8E8 0%,#FFFDF8 38%,#FFF9F2 100%);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(100% - 32px,760px);margin:auto}
+header{padding:25px 0 12px;display:flex;justify-content:center;align-items:center;gap:10px}
+.brand{font-size:clamp(22px,5vw,30px);font-weight:850;letter-spacing:-1.2px}
+.brand span{color:var(--deep)}
+.sub{font-size:13px;color:var(--muted);text-align:center;margin-top:-3px}
+main{padding:30px 0 55px}
+.hero{text-align:center;margin:15px auto 26px;max-width:560px}
+h1{font-size:clamp(29px,7vw,43px);line-height:1.1;letter-spacing:-1.5px;margin:0 0 12px}
+.hero p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
+.panel{background:rgba(255,254,248,.94);border:1px solid var(--line);border-radius:25px;padding:clamp(18px,4vw,28px);box-shadow:0 14px 40px rgba(116,75,49,.07)}
+label{display:block;font-size:14px;font-weight:750;margin:0 0 9px}
+input[type=text]{width:100%;height:52px;border:1px solid var(--line);border-radius:15px;padding:0 15px;font:inherit;color:var(--ink);outline:none;background:#fff}
+input:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(196,135,102,.13)}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 2px 21px}
+.drop{border:1.5px dashed #CDA78C;background:#FFFCF5;border-radius:18px;padding:23px 15px;text-align:center;cursor:pointer;transition:.2s}
+.drop.drag{background:#FFF4E8;border-color:var(--deep)}
+.drop .fileicon{font-size:27px;margin-bottom:7px}
+.drop strong{display:block;font-size:15px}
+.drop small{display:block;color:var(--muted);margin-top:6px;font-size:12px}
+#file{display:none}
+.filename{font-size:12px;color:var(--deep);font-weight:700;margin-top:10px;overflow-wrap:anywhere}
+.btn{border:0;border-radius:15px;background:var(--deep);color:#fff;font:inherit;font-weight:800;height:53px;width:100%;margin-top:18px;cursor:pointer;box-shadow:0 7px 0 #874743;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 4px 0 #874743}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.privacy{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:15px 4px 0}
+.status{display:none;text-align:center;padding:24px 10px}
+.fox{width:150px;height:125px;margin:0 auto 10px;display:block}
+.status h2{font-size:22px;margin:4px 0 6px}
+.status p{font-size:13px;color:var(--muted);margin:0}
+.track{height:9px;border-radius:99px;background:#F1E5D7;overflow:hidden;max-width:280px;margin:18px auto 0}
+.track span{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--clay),var(--deep));border-radius:99px;animation:load 1.1s ease-in-out infinite alternate}
+@keyframes load{to{width:92%}}
+#error{display:none;color:#9B3F3B;background:#FFF0EB;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;margin-top:14px}
+.results{display:none;margin-top:20px}
+.resulthead{text-align:center;margin:0 0 16px}
+.resulthead h2{margin:0 0 5px;font-size:24px}
+.resulthead p{margin:0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#FFFCF5;border:1px solid var(--line);border-radius:17px;padding:17px 14px}
+.card .num{font-size:30px;font-weight:850;letter-spacing:-1px;color:var(--deep)}
+.card .lbl{font-size:12px;color:var(--muted);line-height:1.4;margin-top:3px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:18px 0 12px;padding-bottom:3px}
+.tab{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 13px;background:#fff;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--ink);border-color:var(--ink);color:white}
+.listbox{border:1px solid var(--line);border-radius:16px;max-height:300px;overflow:auto;background:#fff}
+.person{padding:11px 14px;border-bottom:1px solid #F2EAE1;font-size:13px;display:flex;justify-content:space-between;gap:10px}
+.person:last-child{border-bottom:0}
+.person a{color:var(--deep);text-decoration:none;font-weight:750}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin:13px 2px 0}
+.secondary{background:#F2E5D7;color:var(--ink);box-shadow:none;margin-top:12px}
+.secondary:active{box-shadow:none}
+section.info{margin-top:25px}
+.info h3{font-size:17px;margin:0 0 8px}
+.info p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:24px 0 35px;text-align:center;color:var(--muted);font-size:11px;line-height:1.6}
+footer a{color:var(--deep)}
+@media(min-width:600px){.cards{grid-template-columns:repeat(4,1fr)}main{padding-top:42px}.panel{padding:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">kim<span>takipten</span>çıktı?</div></header>
+<div class="sub">Instagram takip analiz aracı</div>
+<main>
+  <div class="hero">
+    <h1>Takip ilişkilerini<br>birlikte çözelim.</h1>
+    <p>Instagram veri arşivini yükle, kimlerin seni takip ettiğini ve takip etmediğini kolayca gör.</p>
+  </div>
+  <div class="panel">
+    <div id="formArea">
+      <label for="username">Instagram kullanıcı adın</label>
+      <input id="username" type="text" placeholder="@kullaniciadi" autocomplete="off" spellcheck="false">
+      <div class="hint">Bu alan yalnızca sonuçlarını etiketlemek içindir. Instagram hesabına bağlanmayız ve şifreni asla istemeyiz.</div>
+      <label>Instagram veri dosyan</label>
+      <label class="drop" id="drop" for="file">
+        <div class="fileicon">📁</div>
+        <strong>ZIP dosyanı buraya bırak</strong>
+        <small>veya dosya seçmek için dokun · Instagram veri arşivi</small>
+        <div class="filename" id="filename"></div>
+      </label>
+      <input id="file" type="file" accept=".zip,application/zip">
+      <button class="btn" id="analyze" disabled>Hesabımı analiz et</button>
+      <div id="error" role="alert"></div>
+      <div class="privacy">🔒 Dosyan tarayıcında işlenir. Bu prototipte sunucuya yüklenmez ve saklanmaz.<br>ZIP dosyanı açmana gerek yok.</div>
+    </div>
+    <div class="status" id="status" aria-live="polite">
+      <svg class="fox" viewBox="0 0 180 145" role="img" aria-label="Uyuyan sevimli tilki">
+        <ellipse cx="90" cy="127" rx="64" ry="9" fill="#E9DB9E"/>
+        <path d="M38 90 Q19 61 35 24 Q57 35 70 58 Q92 38 117 53 Q150 48 157 83 Q165 117 126 123 L62 121 Q32 119 38 90Z" fill="#B96D4E" stroke="#654638" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M36 67 Q22 36 38 15 Q59 27 66 57Z" fill="#C98261" stroke="#654638" stroke-width="5"/>
+        <path d="M119 56 Q127 25 151 18 Q160 43 144 69Z" fill="#C98261" stroke="#654638" stroke-width="5"/>
+        <path d="M41 50 Q42 31 47 27 Q56 37 58 53Z M132 51 Q139 32 148 30 Q149 45 140 58Z" fill="#F6E9D7"/>
+        <path d="M39 84 Q54 61 81 68 Q100 57 122 74 Q130 92 110 105 Q84 119 55 105 Q34 99 39 84Z" fill="#FFF2DF"/>
+        <path d="M55 84 Q64 91 73 84 M91 83 Q100 91 109 83" fill="none" stroke="#654638" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="83" cy="96" rx="5" ry="3.5" fill="#654638"/>
+        <path d="M107 105 Q129 94 140 107 Q145 119 127 124 L101 119Z" fill="#F6E9D7" stroke="#654638" stroke-width="4"/>
+        <path d="M22 74 l-8 -5 M27 61 l-5 -8 M153 72 l9 -5" stroke="#C48766" stroke-width="3" stroke-linecap="round"/>
+        <path d="M79 24 q-5 -9 1 -14 M91 20 q7 -8 5 -14" stroke="#C48766" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h2>Hesaplanıyor...</h2>
+      <p>Takip ilişkilerin inceleniyor. Biraz sabret ♡</p>
+      <div class="track"><span></span></div>
+    </div>
+    <div class="results" id="results">
+      <div class="resulthead"><h2>Analizin hazır! 🦊</h2><p id="resultUser"></p></div>
+      <div class="cards">
+        <div class="card"><div class="num" id="followersCount">0</div><div class="lbl">Takipçin</div></div>
+        <div class="card"><div class="num" id="followingCount">0</div><div class="lbl">Takip ettiklerin</div></div>
+        <div class="card"><div class="num" id="notFollowingCount">0</div><div class="lbl">Seni takip etmeyenler</div></div>
+        <div class="card"><div class="num" id="mutualCount">0</div><div class="lbl">Karşılıklı takip</div></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-list="notFollowing">Seni takip etmeyenler</button>
+        <button class="tab" data-list="followers">Takipçilerin</button>
+        <button class="tab" data-list="following">Takip ettiklerin</button>
+      </div>
+      <div class="listbox" id="listbox"></div>
+      <p class="note">“Takipten çıkanlar” tek bir arşivden anlaşılamaz. Bunu belirlemek için daha önce indirilmiş eski bir takipçi listenin de olması gerekir. Bu sürüm eski kayıt tutmaz.</p>
+      <button class="btn secondary" id="reset">Yeni analiz yap</button>
+    </div>
+  </div>
+  <section class="info">
+    <h3>Verilerim nasıl okunuyor?</h3>
+    <p>Instagram’dan indirdiğin bilgi arşivindeki takipçi ve takip edilen listelerini bulup karşılaştırıyoruz. İndirme sırasında JSON biçimini ve mümkünse “Takipçiler ve takip edilenler” bölümünü seç. Dosyan ZIP olarak geldiyse açmadan buraya yükleyebilirsin.</p>
+  </section>
+  <section class="info">
+    <h3>Görüşünü bizimle paylaş</h3>
+    <p>Bu alanın herkese açık yorum sistemine dönüşmesi için yayın aşamasında güvenli bir yorum servisi bağlanacak. Şimdilik bu taslakta yorumlar gönderilmiyor.</p>
+  </section>
+</main>
+<footer>Kim Takipten Çıktı? · Basit, güvenli, şifresiz.<br>Instagram ile bağlantılı veya Instagram tarafından desteklenen bir hizmet değildir.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+const fileInput=document.getElementById('file'), drop=document.getElementById('drop'), analyze=document.getElementById('analyze');
+let chosenFile=null, currentLists={};
+fileInput.addEventListener('change',()=>{chosenFile=fileInput.files[0]||null;document.getElementById('filename').textContent=chosenFile?chosenFile.name:'';analyze.disabled=!chosenFile;hideError()});
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0];if(f){chosenFile=f;fileInput.files=ev.dataTransfer.files;document.getElementById('filename').textContent=f.name;analyze.disabled=false;hideError()}});
+function showError(msg){const el=document.getElementById('error');el.textContent=msg;el.style.display='block'}
+function hideError(){document.getElementById('error').style.display='none'}
+function collectValues(data){
+ const out=[];
+ function walk(x){
+  if(!x)return;
+  if(Array.isArray(x)){x.forEach(walk);return}
+  if(typeof x==='object'){
+   if(Array.isArray(x.string_list_data)){
+    x.string_list_data.forEach(v=>{if(v&&v.value)out.push(String(v.value).replace(/^@/,''))});
+   }
+   Object.entries(x).forEach(([k,v])=>{if(k!=='string_list_data')walk(v)});
+  }
+ }
+ walk(data);return [...new Set(out.map(s=>s.trim()).filter(Boolean))];
+}
+async function analyzeZip(file){
+ if(!window.JSZip)throw new Error('ZIP okuma aracı yüklenemedi. İnternet bağlantını kontrol edip yeniden dene.');
+ if(!file.name.toLowerCase().endsWith('.zip'))throw new Error('Lütfen Instagram’dan indirdiğin ZIP dosyasını yükle.');
+ const zip=await JSZip.loadAsync(file);
+ const entries=Object.values(zip.files).filter(f=>!f.dir&&/\.json$/i.test(f.name));
+ let followers=[],following=[];
+ for(const entry of entries){
+  const path=entry.name.toLowerCase();
+  if(/followers(_\d+)?\.json$/.test(path)){const d=JSON.parse(await entry.async('string'));followers.push(...collectValues(d))}
+  else if(/following\.json$/.test(path)){const d=JSON.parse(await entry.async('string'));following.push(...collectValues(d))}
+ }
+ followers=[...new Set(followers)];following=[...new Set(following)];
+ if(!followers.length&&!following.length)throw new Error('Takipçi listeleri bulunamadı. Instagram arşivinde “Takipçiler ve takip edilenler” bölümünün ve JSON biçiminin seçildiğinden emin ol.');
+ if(!followers.length)throw new Error('Takipçi dosyası bulunamadı. Arşivinde followers_1.json dosyası olmalı.');
+ if(!following.length)throw new Error('Takip edilenler dosyası bulunamadı. Arşivinde following.json dosyası olmalı.');
+ return {followers,following};
+}
+analyze.addEventListener('click',async()=>{
+ if(!chosenFile)return;hideError();
+ document.getElementById('formArea').style.display='none';document.getElementById('status').style.display='block';
+ try{
+  const lists=await analyzeZip(chosenFile);
+  const fset=new Set(lists.followers.map(x=>x.toLowerCase()));
+  const notFollowing=lists.following.filter(x=>!fset.has(x.toLowerCase()));
+  const mutual=lists.following.length-notFollowing.length;
+  currentLists={...lists,notFollowing};
+  document.getElementById('followersCount').textContent=lists.followers.length.toLocaleString('tr-TR');
+  document.getElementById('followingCount').textContent=lists.following.length.toLocaleString('tr-TR');
+  document.getElementById('notFollowingCount').textContent=notFollowing.length.toLocaleString('tr-TR');
+  document.getElementById('mutualCount').textContent=mutual.toLocaleString('tr-TR');
+  const username=document.getElementById('username').value.trim();
+  document.getElementById('resultUser').textContent=username?username.replace(/^@/,'@')+' için analiz sonucu':'Instagram arşivin için analiz sonucu';
+  document.getElementById('status').style.display='none';document.getElementById('results').style.display='block';
+  showList('notFollowing');
+ }catch(e){document.getElementById('status').style.display='none';document.getElementById('formArea').style.display='block';showError(e.message||'Bir sorun oluştu. Dosyanı kontrol edip tekrar dene.')}
+});
+function showList(which){
+ const list=which==='followers'?currentLists.followers:which==='following'?currentLists.following:currentLists.notFollowing;
+ const box=document.getElementById('listbox');box.innerHTML='';
+ if(!list||!list.length){box.innerHTML='<div class="empty">Bu listede gösterilecek hesap yok ♡</div>';return}
+ const frag=document.createDocumentFragment();
+ list.forEach(name=>{const row=document.createElement('div');row.className='person';const a=document.createElement('a');a.href='https://www.instagram.com/'+encodeURIComponent(name)+'/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='@'+name;const label=document.createElement('span');label.textContent='Instagram’da aç ↗';label.style.color='var(--muted)';label.style.fontSize='11px';row.append(a,label);frag.append(row)});
+ box.append(frag);
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));showList(btn.dataset.list)}));
+document.getElementById('reset').addEventListener('click',()=>{chosenFile=null;fileInput.value='';document.getElementById('filename').textContent='';document.getElementById('username').value='';document.getElementById('results').style.display='none';document.getElementById('formArea').style.display='block';analyze.disabled=true;currentLists={};hideError()});
+</script>
+</body>
+</html>
